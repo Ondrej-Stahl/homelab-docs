@@ -20,8 +20,9 @@ Za běhu je zatížení nízké (zhruba 0,9 GiB RAM a nízký load), takže na s
 | Služba | K čemu slouží |
 |---|---|
 | Gitea | vlastní Git server (repozitáře, webové rozhraní) |
-| Nextcloud (snap) | cloudové úložiště pro rodinu |
+| Nextcloud | cloudové úložiště pro rodinu |
 | Ollama | lokální jazykové modely (llama3.2:3b) |
+| Asterisk | domácí VoIP ústředna, viz [voip-pbx.md](voip-pbx.md) |
 | WireGuard (+ Tailscale jako záloha) | vzdálený přístup, viz [network/wireguard.md](../network/wireguard.md) |
 | fail2ban, ufw | ochrana proti hádání hesel a firewall, viz [hardening.md](hardening.md) |
 | smartmontools, thermald | kontrola stavu disku a teploty |
@@ -29,8 +30,8 @@ Za běhu je zatížení nízké (zhruba 0,9 GiB RAM a nízký load), takže na s
 Webové služby (Gitea, Nextcloud) jsou dostupné jen uvnitř VPN, z internetu nejsou vidět.
 
 ## Údržba
-- Aktualizace systému: `apt` a pravidelné restarty služeb
-- Upgrade verze: 24.04 → 26.04 LTS (16. 10.), viz [upgrade-log.md](upgrade-log.md)
+- Aktualizace systému: `nixos-rebuild switch` podle konfigurace v `configuration.nix`
+- Historie: upgrade Ubuntu 24.04 → 26.04 LTS (16. 10.) a následná migrace na NixOS, viz [upgrade-log.md](upgrade-log.md)
 
 ## Další kroky
 - Odstranit Tailscale a jeho pravidla ve firewallu
