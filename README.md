@@ -1,7 +1,7 @@
 
 # homelab-docs
 
-Dokumentace mého domácího serveru a sítě. Server běží na starém stolním počítači (Intel i3, 5 GB RAM, NixOS) a slouží jako moje cvičiště pro správu Linuxu, sítě a zabezpečení. Všechno tady jsem nastavoval, rozbíjel a opravoval sám.
+Dokumentace mého domácího serveru a sítě. Server běží na starém stolním počítači (Intel i3, 5 GB RAM, NixOS) a slouží jako moje cvičiště pro správu Linuxu, sítě a zabezpečení. Server jsem nastavoval, rozbíjel a opravoval sám. Dokumentaci píšu s pomocí AI (Claude), konfigurace a ladění jsou moje.
 
 Adresy v dokumentaci jsou záměrně zobecněné (`10.X.X.x`, `X.X.X.X`) a žádné klíče ani hesla v repozitáři nejsou.
 
