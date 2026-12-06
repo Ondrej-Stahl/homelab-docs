@@ -1,7 +1,7 @@
 # VoIP ústředna (Asterisk na NixOS)
 
 ## Cíl
-Malá domácí telefonní ústředna na serveru ondycloud. Hovory mezi dvěma telefony s Androidem v LAN, bez externího poskytovatele a bez VPN. Později přibude stolní telefon Yealink jako třetí linka.
+Malá domácí telefonní ústředna na serveru ondycloud. Hovory mezi dvěma telefony s Androidem v LAN, bez externího poskytovatele a bez VPN. Třetí linka, stolní telefon Yealink (102), je popsaná zvlášť v [voip-asterisk-yealink-t20p.md](voip-asterisk-yealink-t20p.md). Tento dokument popisuje základ s linkami 100 a 101.
 
 ## Přehled
 
@@ -129,10 +129,6 @@ Testovací hovory:
 | hovor jde, ale je ticho | zavřené RTP porty nebo izolace klientů na Wi-Fi |
 | hovor funguje jen jedním směrem | aplikace uspaná na pozadí |
 
-## Plán: stolní telefon Yealink (linka 102)
+## Stolní telefon Yealink (linka 102)
 
-1. Do `pjsip.conf` přidat trojici endpoint, auth, aor pro `102` se svým heslem.
-2. Do `extensions.conf` přidat `exten => 102,1,Dial(PJSIP/102,30)`.
-3. `sudo nixos-rebuild switch`.
-4. V telefonu (webové rozhraní, Account): Register Name a Username `102`, heslo, SIP Server = IP serveru, port 5060, transport UDP.
-5. Yealinku nastavit na routeru pevnou IP. Kodeky `alaw` a `ulaw` jsou už povolené
+Zprovozněný, konfigurace linky 102 i nastavení telefonu jsou v [voip-asterisk-yealink-t20p.md](voip-asterisk-yealink-t20p.md).

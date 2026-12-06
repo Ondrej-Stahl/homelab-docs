@@ -1,4 +1,4 @@
- VoIP ústředna: Asterisk na NixOS + stolní telefon Yealink T20P
+# VoIP ústředna: Asterisk na NixOS + stolní telefon Yealink T20P
 
 Domácí VoIP ústředna běžící na serveru s NixOS. Dva mobilní klienti (Linphone na Androidu) a jeden stolní telefon Yealink T20P volají mezi sebou přes lokální síť.
 
@@ -17,15 +17,9 @@ Domácí VoIP ústředna běžící na serveru s NixOS. Dva mobilní klienti (Li
 | Stolní telefon | Yealink SIP-T20P (linka 102), pořízený použitý |
 | Síť | Domácí LAN, router s DHCP, bez VLAN |
 
-## Topologie
+## Zapojení do sítě
 
-```
-Router ──── LAN port ──── Yealink T20P ──── PC port ──── Server (Asterisk)
-                          (funguje jako switch,
-                           režim Bridge, 10/100 Mb/s)
-```
-
-Server je zapojený přes vestavěný switch telefonu, protože má jen jednu síťovou kartu. Telefon provoz propouští, takže SSH a další služby serveru jedou beze změny. Nevýhody: rychlost max. 100 Mb/s a při restartu telefonu krátký výpadek spojení.
+Server je zapojený přes vestavěný switch telefonu (router → telefon → server). Schéma, popis a nevýhody tohoto zapojení jsou v [network/topology.md](../network/topology.md).
 
 ## Konfigurace Asterisku
 
