@@ -24,7 +24,7 @@ Za běhu je zatížení nízké (zhruba 0,9 GiB RAM a nízký load), takže na s
 | Ollama | lokální jazykové modely (llama3.2:3b) |
 | Asterisk | domácí VoIP ústředna, viz [voip-pbx.md](voip-pbx.md) |
 | WireGuard (+ Tailscale jako záloha) | vzdálený přístup, viz [network/wireguard.md](../network/wireguard.md) |
-| fail2ban, ufw | ochrana proti hádání hesel a firewall, viz [hardening.md](hardening.md) |
+| fail2ban, firewall | ochrana proti hádání hesel a firewall (`networking.firewall`), viz [hardening.md](hardening.md) |
 | smartmontools, thermald | kontrola stavu disku a teploty |
 
 Webové služby (Gitea, Nextcloud) jsou dostupné jen uvnitř VPN, z internetu nejsou vidět.
