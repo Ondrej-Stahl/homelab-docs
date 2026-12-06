@@ -1,6 +1,6 @@
-# VoIP ústředna: Asterisk na NixOS + stolní telefon Yealink T20P
+# VoIP ústředna: Asterisk na NixOS + stolní telefon Yealink T20
 
-Domácí VoIP ústředna běžící na serveru ondycloud (NixOS). Dva mobilní klienti (Linphone na Androidu) a jeden stolní telefon Yealink T20P volají mezi sebou přes lokální síť, bez externího poskytovatele a bez cloudu.
+Domácí VoIP ústředna běžící na serveru ondycloud (NixOS). Dva mobilní klienti (Linphone na Androidu) a jeden stolní telefon Yealink T20 volají mezi sebou přes lokální síť, bez externího poskytovatele a bez cloudu.
 
 ## Cíl
 - Postavit malou SIP ústřednu na vlastním serveru.
@@ -12,7 +12,7 @@ Domácí VoIP ústředna běžící na serveru ondycloud (NixOS). Dva mobilní k
 | | |
 |---|---|
 | Software | Asterisk, modul `pjsip`, služba `services.asterisk` |
-| Linky | `100`, `101` (Android, aplikace Linphone), `102` (Yealink SIP-T20P, pořízený použitý) |
+| Linky | `100`, `101` (Android, aplikace Linphone), `102` (Yealink SIP-T20, pořízený použitý) |
 | Testovací linka | `600` (echo) |
 | Dosah | jen LAN, firewall otevřený jen na LAN rozhraní |
 | Porty | UDP 5060 (SIP), UDP 10000–10100 (RTP, zvuk) |
@@ -122,7 +122,7 @@ networking.firewall.interfaces."enp2s0" = {
 };
 ```
 
-Každá linka má tři části: endpoint, auth a aor. Linky 100 a 101 povolují kodek Opus (Linphone ho umí), linka 102 ne, protože ho T20P neumí.
+Každá linka má tři části: endpoint, auth a aor. Linky 100 a 101 povolují kodek Opus (Linphone ho umí), linka 102 ne, protože ho T20 neumí.
 
 Po změně: `sudo nixos-rebuild switch`, potom `systemctl status asterisk`, případně `sudo asterisk -rx "pjsip reload"` a `sudo asterisk -rx "dialplan reload"`.
 
@@ -138,7 +138,7 @@ V aplikaci volba "Use SIP account":
 | Domain | IP serveru |
 | Transport | UDP |
 
-### Yealink T20P (linka 102)
+### Yealink T20 (linka 102)
 Webové rozhraní telefonu, záložka **Účet → Účet 1**:
 
 | Položka | Hodnota |
@@ -187,6 +187,5 @@ Doporučené další kroky na telefonu:
 ## Další kroky
 
 - Přesunout server z portu telefonu přímo na router nebo switch (1 Gb/s).
-- Případně napájet telefon přes PoE (T20P má PoE 802.3af).
 - Doplnit šifrování (TLS + SRTP) nebo přístup přes WireGuard.
 - Doménu a e-mail řešit samostatně.
