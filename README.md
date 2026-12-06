@@ -14,7 +14,7 @@ Gitea (vlastní Git), Nextcloud (cloudové úložiště), Ollama (lokální jazy
 |---|---|
 | [server/overview.md](server/overview.md) | hardware, systém, služby |
 | [server/hardening.md](server/hardening.md) | SSH, firewall, fail2ban na NixOS, ověření skenem |
-| [server/voip-pbx.md](server/voip-pbx.md) | VoIP ústředna Asterisk a stolní telefon Yealink T20 (linky 100 až 102) |
+| [server/voip-pbx.md](server/voip-pbx.md) | VoIP ústředna Asterisk a stolní telefon Yealink T20P (linky 100 až 102) |
 | [server/upgrade-log.md](server/upgrade-log.md) | upgrade Ubuntu 24.04 → 26.04 LTS a následná migrace na NixOS |
 | [network/topology.md](network/topology.md) | diagram sítě včetně Yealinku |
 | [network/wireguard.md](network/wireguard.md) | VPN a proč WireGuard |
