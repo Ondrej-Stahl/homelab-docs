@@ -1,4 +1,4 @@
-# VoIP ústředna: Asterisk na NixOS + stolní telefon Yealink T20
+# VoIP ústředna: Asterisk na NixOS + stolní telefon Yealink T20P
 
 Domácí VoIP ústředna běžící na serveru ondycloud (NixOS). Dva mobilní klienti (Linphone na Androidu) a jeden stolní telefon Yealink T20 volají mezi sebou přes lokální síť, bez externího poskytovatele a bez cloudu.
 
@@ -12,11 +12,12 @@ Domácí VoIP ústředna běžící na serveru ondycloud (NixOS). Dva mobilní k
 | | |
 |---|---|
 | Software | Asterisk, modul `pjsip`, služba `services.asterisk` |
-| Linky | `100`, `101` (Android, aplikace Linphone), `102` (Yealink SIP-T20, pořízený použitý) |
+| Linky | `100`, `101` (Android, aplikace Linphone), `102` (Yealink SIP-T20P, pořízený použitý) |
 | Testovací linka | `600` (echo) |
 | Dosah | jen LAN, firewall otevřený jen na LAN rozhraní |
 | Porty | UDP 5060 (SIP), UDP 10000–10100 (RTP, zvuk) |
 | Síť | domácí LAN, router s DHCP, bez VLAN |
+| Telefon | Yealink SIP-T20P, firmware 9.73.64.3, napájení přes PoE nebo síťový adaptér |
 
 ## Zapojení do sítě
 Server je zapojený přes vestavěný switch telefonu (router → telefon → server). Schéma, popis a nevýhody tohoto zapojení jsou v [network/topology.md](../network/topology.md).
@@ -138,7 +139,7 @@ V aplikaci volba "Use SIP account":
 | Domain | IP serveru |
 | Transport | UDP |
 
-### Yealink T20 (linka 102)
+### Yealink T20P (linka 102)
 Webové rozhraní telefonu, záložka **Účet → Účet 1**:
 
 | Položka | Hodnota |
@@ -180,7 +181,7 @@ Doporučené další kroky na telefonu:
 
 ## Bezpečnost
 
-- Telefon je starší model (poslední firmware 9.73.x), běží jen v domácí síti a není vystavený do internetu.
+- Telefon je starší model (firmware 9.73.64.3), běží jen v domácí síti a není vystavený do internetu.
 - Zvažuji šifrování hovorů: **WireGuard** pro přístup zvenku, případně **TLS + SRTP** (v Asterisku `media_encryption=sdes`, certifikát přes Let's Encrypt a DNS-01 u Cloudflare, bez otevřených portů).
 - Hesla ke SIP účtům, IP adresy a MAC adresy nepublikuji.
 
